@@ -1,0 +1,12 @@
+{
+    "name": "grup9/empresa",
+    "description": "Projecte Gestió Empresa Grupo 9",
+    "require": {
+        "dompdf/dompdf": "^3.0"
+    },
+    "authors": [
+        {
+            "name": "Grupo 9"
+        }
+    ]
+}

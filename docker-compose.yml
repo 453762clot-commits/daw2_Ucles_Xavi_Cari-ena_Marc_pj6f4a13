@@ -1,0 +1,30 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: empresa_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: Empresa
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d
+    networks:
+      - empresa-net
+
+  web:
+    build: .
+    container_name: empresa_web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - .:/var/www/html
+      - /var/www/html/app/vendor
+    depends_on:
+      - db
+    networks:
+      - empresa-net
+
+networks:
+  empresa-net:
+    driver: bridge
